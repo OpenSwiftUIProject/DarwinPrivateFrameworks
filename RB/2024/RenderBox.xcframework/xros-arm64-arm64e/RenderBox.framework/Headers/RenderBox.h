@@ -17,6 +17,7 @@
 #include <RenderBox/RBEncodable.h>
 #include <RenderBox/RBEncoderDelegate.h>
 #include <RenderBox/RBEncoderSet.h>
+#include <RenderBox/RBImage.h>
 #include <RenderBox/RBImageRenderer.h>
 #include <RenderBox/RBLayer.h>
 #include <RenderBox/RBLayerDelegate.h>
@@ -24,6 +25,9 @@
 #include <RenderBox/RBPath.h>
 #include <RenderBox/RBPathCallbacks.h>
 #include <RenderBox/RBPathStorage.h>
+#include <RenderBox/RBShader.h>
+#include <RenderBox/RBShaderLibrary.h>
+#include <RenderBox/RBSurface.h>
 #include <RenderBox/RBSymbolAnimator.h>
 #include <RenderBox/RBSymbolAnimation.h>
 #include <RenderBox/RBSymbolAnimatorObserver.h>
