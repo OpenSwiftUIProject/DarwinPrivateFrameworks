@@ -26,6 +26,7 @@
 #include <RenderBox/RBPathCallbacks.h>
 #include <RenderBox/RBPathStorage.h>
 #include <RenderBox/RBShader.h>
+#include <RenderBox/RBShaderFlags.h>
 #include <RenderBox/RBShaderLibrary.h>
 #include <RenderBox/RBSurface.h>
 #include <RenderBox/RBSymbolAnimator.h>
