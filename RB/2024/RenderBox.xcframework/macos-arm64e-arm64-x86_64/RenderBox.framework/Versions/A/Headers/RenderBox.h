@@ -20,6 +20,7 @@
 #include <RenderBox/RBImageRenderer.h>
 #include <RenderBox/RBLayer.h>
 #include <RenderBox/RBLayerDelegate.h>
+#include <RenderBox/RBMeshGradientFlags.h>
 #include <RenderBox/RBPath.h>
 #include <RenderBox/RBPathCallbacks.h>
 #include <RenderBox/RBPathStorage.h>
