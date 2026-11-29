@@ -13,6 +13,7 @@
 #include <RenderBox/RBImageRenderer.h>
 #include <dispatch/dispatch.h>
 
+@class RBShader;
 @protocol MTLCaptureScope, MTLDevice, OS_dispatch_queue;
 
 RB_ASSUME_NONNULL_BEGIN
@@ -44,7 +45,9 @@ RB_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithDevice:(id<MTLDevice>)device;
 - (nullable CGImageRef)renderImageInRect:(CGRect)rect options:(nullable id)options renderer:(nullable id /* block */)renderer;
 - (void)collectResources;
-- (void)compileShader:(id)shader completionQueue:(nullable id)queue handler:(nullable id /* block */)handler;
+- (void)compileShader:(RBShader *)shader
+       completionQueue:(nullable dispatch_queue_t)queue
+                handler:(void (^ _Nullable)(NSError *_Nullable error))handler;
 - (BOOL)compileShader:(id)shader error:(id _Nullable * _Nullable)error;
 - (nullable id)pipelineDescriptions:(nullable id)descriptions extraColorFormats:(nullable id)formats;
 - (void)renderImageInRect:(CGRect)rect options:(nullable id)options renderer:(nullable id /* block */)renderer completionQueue:(nullable id)queue handler:(nullable id /* block */)handler;
