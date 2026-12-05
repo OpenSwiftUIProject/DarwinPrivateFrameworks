@@ -17,6 +17,7 @@
 #include <RenderBox/RBEncodable.h>
 #include <RenderBox/RBEncoderDelegate.h>
 #include <RenderBox/RBEncoderSet.h>
+#include <RenderBox/RBFill.h>
 #include <RenderBox/RBImage.h>
 #include <RenderBox/RBImageRenderer.h>
 #include <RenderBox/RBLayer.h>
@@ -28,6 +29,7 @@
 #include <RenderBox/RBShader.h>
 #include <RenderBox/RBShaderFlags.h>
 #include <RenderBox/RBShaderLibrary.h>
+#include <RenderBox/RBShape.h>
 #include <RenderBox/RBSurface.h>
 #include <RenderBox/RBSymbolAnimator.h>
 #include <RenderBox/RBSymbolAnimation.h>
