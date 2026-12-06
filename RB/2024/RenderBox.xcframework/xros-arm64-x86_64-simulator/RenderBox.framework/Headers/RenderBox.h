@@ -3,6 +3,7 @@
 #include <RenderBox/RBBlendMode.h>
 #include <RenderBox/RBBlurFlags.h>
 #include <RenderBox/RBColor.h>
+#include <RenderBox/RBColorFilterFlags.h>
 #include <RenderBox/RBColorMode.h>
 #include <RenderBox/RBColorSpace.h>
 #include <RenderBox/RBDecodable.h>
