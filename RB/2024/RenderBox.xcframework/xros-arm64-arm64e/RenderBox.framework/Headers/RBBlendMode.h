@@ -10,7 +10,7 @@ RB_ASSUME_NONNULL_BEGIN
 
 RB_EXTERN_C_BEGIN
 
-typedef enum RBBlendMode : int32_t {
+typedef RB_ENUM(int32_t, RBBlendMode) {
     RBBlendModeNormal = 0,
     RBBlendModeMultiply = 1,
     RBBlendModeScreen = 2,
@@ -54,7 +54,7 @@ typedef enum RBBlendMode : int32_t {
     RBBlendModeMinimum = 1012,
     RBBlendModeMinimumInverse = 1013,
     RBBlendModePassThrough = 2000,
-} RBBlendMode;
+};
 
 RB_EXTERN_C_END
 
