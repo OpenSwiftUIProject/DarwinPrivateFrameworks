@@ -26,7 +26,7 @@ RB_ASSUME_NONNULL_BEGIN
 - (void)addDelay:(double)delay;
 - (void)addPreset:(unsigned int)preset duration:(double)duration;
 - (void)addRepeatCount:(double)count autoreverses:(BOOL)autoreverses;
-- (void)addSampledFunctionWithDuration:(double)duration count:(unsigned long long)count values:(const float *)values;
+- (void)addSampledFunctionWithDuration:(double)duration count:(size_t)count values:(const float *)values;
 - (void)addSpeed:(double)speed;
 - (void)addSpringDuration:(double)duration mass:(double)mass stiffness:(double)stiffness damping:(double)damping initialVelocity:(double)velocity;
 
