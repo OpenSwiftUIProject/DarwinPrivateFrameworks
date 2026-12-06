@@ -31,6 +31,7 @@
 #include <RenderBox/RBShaderFlags.h>
 #include <RenderBox/RBShaderLibrary.h>
 #include <RenderBox/RBShape.h>
+#include <RenderBox/RBShapeRenderingMode.h>
 #include <RenderBox/RBSurface.h>
 #include <RenderBox/RBSymbolAnimator.h>
 #include <RenderBox/RBSymbolAnimation.h>
