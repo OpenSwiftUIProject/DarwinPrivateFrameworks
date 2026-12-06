@@ -21,6 +21,7 @@
 #include <RenderBox/RBGradientFlags.h>
 #include <RenderBox/RBImage.h>
 #include <RenderBox/RBImageRenderer.h>
+#include <RenderBox/RBInterpolationMode.h>
 #include <RenderBox/RBLayer.h>
 #include <RenderBox/RBLayerDelegate.h>
 #include <RenderBox/RBMeshGradientFlags.h>
