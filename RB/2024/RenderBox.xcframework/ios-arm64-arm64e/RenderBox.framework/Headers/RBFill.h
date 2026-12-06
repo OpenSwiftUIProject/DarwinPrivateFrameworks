@@ -6,6 +6,7 @@
 
 #include <RenderBox/RBColor.h>
 #include <RenderBox/RBImage.h>
+#include <RenderBox/RBGradientFlags.h>
 #include <RenderBox/RBShader.h>
 
 #if RB_OBJC_FOUNDATION
@@ -22,11 +23,11 @@ RB_ASSUME_NONNULL_BEGIN
 - (void)setTiledRBImage:(RBImage)image transform:(CGAffineTransform)transform sourceRect:(CGRect)source interpolation:(int32_t)interpolation tintColor:(RBColor)tint flags:(uint32_t)flags RB_SWIFT_NAME(setTiledImage(_:transform:source:interpolation:tint:flags:));
 - (void)setColor:(RBColor)color;
 - (void)concat:(CGAffineTransform)transform;
-- (void)setAxialGradientStartPoint:(CGPoint)start endPoint:(CGPoint)end stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags RB_SWIFT_NAME(setAxial(start:end:count:colors:locations:flags:));
-- (void)setRadialGradientCenter:(CGPoint)center startRadius:(CGFloat)start endRadius:(CGFloat)end stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags RB_SWIFT_NAME(setRadial(center:start:end:count:colors:locations:flags:));
-- (void)setRadialGradientStartCenter:(CGPoint)start startRadius:(CGFloat)startRadius endCenter:(CGPoint)end endRadius:(CGFloat)endRadius stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags RB_SWIFT_NAME(setRadial(start:startRadius:end:endRadius:count:colors:locations:flags:));
-- (void)setConicGradientCenter:(CGPoint)center angle:(CGFloat)angle stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags RB_SWIFT_NAME(setConic(center:angle:count:colors:locations:flags:));
-- (void)setAngularGradientCenter:(CGPoint)center startAngle:(CGFloat)start endAngle:(CGFloat)end stopCount:(NSInteger)count colors:(const RBColor *)colors colorSpace:(RBColorSpace)space locations:(const CGFloat *_Nullable)locations flags:(uint32_t)flags RB_SWIFT_NAME(setAngular(center:start:end:count:colors:colorSpace:locations:flags:));
+- (void)setAxialGradientStartPoint:(CGPoint)start endPoint:(CGPoint)end stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(RBGradientFlags)flags RB_SWIFT_NAME(setAxial(start:end:count:colors:locations:flags:));
+- (void)setRadialGradientCenter:(CGPoint)center startRadius:(CGFloat)start endRadius:(CGFloat)end stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(RBGradientFlags)flags RB_SWIFT_NAME(setRadial(center:start:end:count:colors:locations:flags:));
+- (void)setRadialGradientStartCenter:(CGPoint)start startRadius:(CGFloat)startRadius endCenter:(CGPoint)end endRadius:(CGFloat)endRadius stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(RBGradientFlags)flags RB_SWIFT_NAME(setRadial(start:startRadius:end:endRadius:count:colors:locations:flags:));
+- (void)setConicGradientCenter:(CGPoint)center angle:(CGFloat)angle stopCount:(NSInteger)count colors:(const RBColor *)colors locations:(const CGFloat *_Nullable)locations flags:(RBGradientFlags)flags RB_SWIFT_NAME(setConic(center:angle:count:colors:locations:flags:));
+- (void)setAngularGradientCenter:(CGPoint)center startAngle:(CGFloat)start endAngle:(CGFloat)end stopCount:(NSInteger)count colors:(const RBColor *)colors colorSpace:(RBColorSpace)space locations:(const CGFloat *_Nullable)locations flags:(RBGradientFlags)flags RB_SWIFT_NAME(setAngular(center:start:end:count:colors:colorSpace:locations:flags:));
 @end
 
 RB_ASSUME_NONNULL_END

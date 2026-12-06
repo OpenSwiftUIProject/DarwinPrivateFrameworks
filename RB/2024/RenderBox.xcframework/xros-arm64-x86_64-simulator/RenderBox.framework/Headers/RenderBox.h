@@ -18,6 +18,7 @@
 #include <RenderBox/RBEncoderDelegate.h>
 #include <RenderBox/RBEncoderSet.h>
 #include <RenderBox/RBFill.h>
+#include <RenderBox/RBGradientFlags.h>
 #include <RenderBox/RBImage.h>
 #include <RenderBox/RBImageRenderer.h>
 #include <RenderBox/RBLayer.h>
