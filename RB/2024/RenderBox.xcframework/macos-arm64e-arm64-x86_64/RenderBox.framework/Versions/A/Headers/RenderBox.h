@@ -1,6 +1,7 @@
 #include <RenderBox/RBAnimation.h>
 #include <RenderBox/RBBase.h>
 #include <RenderBox/RBBlendMode.h>
+#include <RenderBox/RBBlurFlags.h>
 #include <RenderBox/RBColor.h>
 #include <RenderBox/RBColorMode.h>
 #include <RenderBox/RBColorSpace.h>
@@ -24,6 +25,7 @@
 #include <RenderBox/RBInterpolationMode.h>
 #include <RenderBox/RBLayer.h>
 #include <RenderBox/RBLayerDelegate.h>
+#include <RenderBox/RBLayerFlags.h>
 #include <RenderBox/RBMeshGradientFlags.h>
 #include <RenderBox/RBPath.h>
 #include <RenderBox/RBPathCallbacks.h>
@@ -31,6 +33,7 @@
 #include <RenderBox/RBShader.h>
 #include <RenderBox/RBShaderFlags.h>
 #include <RenderBox/RBShaderLibrary.h>
+#include <RenderBox/RBShadowFlags.h>
 #include <RenderBox/RBShape.h>
 #include <RenderBox/RBShapeRenderingMode.h>
 #include <RenderBox/RBSurface.h>
