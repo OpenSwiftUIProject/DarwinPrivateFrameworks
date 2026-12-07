@@ -67,6 +67,7 @@ RB_EXPORT CGColorRef _Nullable RBSymbolUpdateLayerDefaultColor(RBSymbolUpdateLay
 // The update owns the returned path. Copy it before the update ends.
 RB_EXPORT RBPath RBSymbolUpdateLayerPath(RBSymbolUpdateLayer layer, CGAffineTransform *transform, RBSymbolUpdateLayerFlags flags) RB_SWIFT_NAME(RBSymbolUpdateLayer.path(self:transform:flags:));
 RB_EXPORT void RBSymbolUpdateLayerDraw(RBSymbolUpdateLayer layer, RBDrawingState state, RBColor color, float opacity, RBBlendMode blendMode, RBSymbolUpdateLayerFlags flags) RB_SWIFT_NAME(RBSymbolUpdateLayer.draw(self:in:color:opacity:blendMode:flags:));
+RB_EXPORT void RBSymbolUpdateLayerClip(RBSymbolUpdateLayer layer, RBDrawingState state, float alpha, uint32_t mode, RBSymbolUpdateLayerFlags flags) RB_SWIFT_NAME(RBSymbolUpdateLayer.clip(self:in:alpha:mode:flags:));
 
 RB_EXTERN_C_END
 

@@ -1,7 +1,9 @@
 #include <RenderBox/RBAnimation.h>
 #include <RenderBox/RBBase.h>
 #include <RenderBox/RBBlendMode.h>
+#include <RenderBox/RBBlurFlags.h>
 #include <RenderBox/RBColor.h>
+#include <RenderBox/RBColorFilterFlags.h>
 #include <RenderBox/RBColorMode.h>
 #include <RenderBox/RBColorSpace.h>
 #include <RenderBox/RBDecodable.h>
@@ -17,10 +19,14 @@
 #include <RenderBox/RBEncodable.h>
 #include <RenderBox/RBEncoderDelegate.h>
 #include <RenderBox/RBEncoderSet.h>
+#include <RenderBox/RBFill.h>
+#include <RenderBox/RBGradientFlags.h>
 #include <RenderBox/RBImage.h>
 #include <RenderBox/RBImageRenderer.h>
+#include <RenderBox/RBInterpolationMode.h>
 #include <RenderBox/RBLayer.h>
 #include <RenderBox/RBLayerDelegate.h>
+#include <RenderBox/RBLayerFlags.h>
 #include <RenderBox/RBMeshGradientFlags.h>
 #include <RenderBox/RBPath.h>
 #include <RenderBox/RBPathCallbacks.h>
@@ -28,6 +34,9 @@
 #include <RenderBox/RBShader.h>
 #include <RenderBox/RBShaderFlags.h>
 #include <RenderBox/RBShaderLibrary.h>
+#include <RenderBox/RBShadowFlags.h>
+#include <RenderBox/RBShape.h>
+#include <RenderBox/RBShapeRenderingMode.h>
 #include <RenderBox/RBSurface.h>
 #include <RenderBox/RBSymbolAnimator.h>
 #include <RenderBox/RBSymbolAnimation.h>

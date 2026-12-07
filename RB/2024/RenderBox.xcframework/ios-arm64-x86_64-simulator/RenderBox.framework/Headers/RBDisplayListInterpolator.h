@@ -9,6 +9,7 @@
 #if RB_OBJC_FOUNDATION
 
 #include <RenderBox/RBDisplayListContents.h>
+#include <RenderBox/RBDrawingState.h>
 #include <Foundation/Foundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 
@@ -27,7 +28,7 @@ RB_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithFrom:(id<RBDisplayListContents>)from to:(id<RBDisplayListContents>)to options:(nullable NSDictionary *)options;
 - (id)copyWithZone:(nullable NSZone *)zone;
-- (void)drawInState:(void *)state by:(float)by;
+- (void)drawInState:(RBDrawingState)state by:(float)by;
 - (CGRect)boundingRectWithProgress:(float)progress;
 - (nullable id<RBDisplayListContents>)contentsWithProgress:(float)progress;
 - (nullable id<RBDisplayListContents>)copyContentsWithProgress:(float)progress;
