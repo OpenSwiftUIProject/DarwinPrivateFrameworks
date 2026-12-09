@@ -42,6 +42,12 @@
 #define RB_CONSTEXPR
 #endif
 
+#if __has_attribute(noescape)
+#define RB_NOESCAPE __attribute__((noescape))
+#else
+#define RB_NOESCAPE
+#endif
+
 #include <CoreFoundation/CoreFoundation.h>
 #include <stdint.h>
 #include <stdbool.h>
