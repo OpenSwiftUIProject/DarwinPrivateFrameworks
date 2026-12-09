@@ -34,10 +34,6 @@ RB_ASSUME_NONNULL_BEGIN
 @property (nonatomic) BOOL allowsBottomLeftOrigin;
 @property (readonly, nonatomic, getter=isDrawableAvailable) BOOL drawableAvailable;
 @property (nonatomic) BOOL needsSynchronousUpdate;
-@property (readonly) NSUInteger hash;
-@property (readonly) Class superclass;
-@property (readonly, copy) NSString *description;
-@property (readonly, copy, nullable) NSString *debugDescription;
 @property (readonly, copy, nonatomic, nullable) NSDictionary *statistics;
 @property (copy, nonatomic, nullable) id /* block */ statisticsHandler;
 
@@ -45,7 +41,6 @@ RB_ASSUME_NONNULL_BEGIN
 + (nullable id)defaultValueForKey:(NSString *)key;
 
 /* instance methods */
-- (void)dealloc;
 - (instancetype)init;
 - (nullable instancetype)initWithCoder:(NSCoder *)coder;
 - (void)display;
@@ -63,8 +58,8 @@ RB_ASSUME_NONNULL_BEGIN
 - (void)_moveSubsurface:(void *)subsurface;
 - (BOOL)_willMoveSubsurface:(unsigned int)subsurface;
 - (void)copyImageInRect:(CGRect)rect options:(nullable id)options completionQueue:(nullable id)queue handler:(nullable id /* block */)handler;
-- (BOOL)displayWithBounds:(CGRect)bounds callback:(nullable id /* block */)callback;
-- (void)drawInDisplayList:(nullable RBDisplayList *)list;
+- (BOOL)displayWithBounds:(CGRect)bounds callback:(void (RB_NOESCAPE ^)(RBDisplayList *list))callback;
+- (void)drawInDisplayList:(RBDisplayList *)list RB_SWIFT_NAME(draw(inDisplayList:));
 - (void)resetStatistics:(NSUInteger)statistics alpha:(double)alpha;
 - (void)waitUntilAsyncRenderingCompleted;
 
