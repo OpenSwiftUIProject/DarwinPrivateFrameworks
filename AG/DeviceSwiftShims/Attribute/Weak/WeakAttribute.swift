@@ -56,6 +56,8 @@ public struct WeakAttribute<Value> {
         base = AnyWeakAttribute(attribute?.identifier)
     }
 
+    @inline(__always)
+    @inlinable
     public var wrappedValue: Value? {
         AGGraphGetWeakValue(base, type: Value.self)
             .value?
@@ -63,7 +65,9 @@ public struct WeakAttribute<Value> {
             .pointee
     }
 
-    public var projectedValue: Attribute<Value>?{
+    @inline(__always)
+    @inlinable
+    public var projectedValue: Attribute<Value>? {
         get { attribute }
         set { attribute = newValue }
         _modify { yield &attribute }
@@ -78,6 +82,8 @@ public struct WeakAttribute<Value> {
         set { base.attribute = newValue?.identifier }
     }
 
+    @inline(__always)
+    @inlinable
     public var value: Value? { wrappedValue }
 
     public func changedValue(options: AGValueOptions = []) -> (value: Value, changed: Bool)? {
@@ -99,4 +105,6 @@ extension WeakAttribute: CustomStringConvertible {
 }
 
 @_silgen_name("AGGraphGetWeakValue")
-private func AGGraphGetWeakValue<Value>(_ attribute: AnyWeakAttribute, options: AGValueOptions = [], type: Value.Type = Value.self) -> AGWeakValue
+@inline(__always)
+@inlinable
+func AGGraphGetWeakValue<Value>(_ attribute: AnyWeakAttribute, options: AGValueOptions = [], type: Value.Type = Value.self) -> AGWeakValue

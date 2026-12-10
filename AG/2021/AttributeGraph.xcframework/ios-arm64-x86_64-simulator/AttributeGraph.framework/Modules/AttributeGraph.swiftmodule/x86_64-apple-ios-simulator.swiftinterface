@@ -248,13 +248,18 @@ public func withUnsafeMutablePointerToEnumCase<T>(of value: Swift.UnsafeMutableP
   public init()
   public init(_ attribute: AttributeGraph.Attribute<Value>)
   public init(_ attribute: AttributeGraph.Attribute<Value>?)
-  public var wrappedValue: Value? {
-    get
+  @inline(__always) @inlinable public var wrappedValue: Value? {
+    get {
+        AGGraphGetWeakValue(base, type: Value.self)
+            .value?
+            .assumingMemoryBound(to: Value.self)
+            .pointee
+    }
   }
-  public var projectedValue: AttributeGraph.Attribute<Value>? {
-    get
-    set
-    _modify
+  @inline(__always) @inlinable public var projectedValue: AttributeGraph.Attribute<Value>? {
+    get { attribute }
+    set { attribute = newValue }
+    _modify { yield &attribute }
   }
   public subscript<Member>(dynamicMember keyPath: Swift.KeyPath<Value, Member>) -> AttributeGraph.Attribute<Member>? {
     get
@@ -263,8 +268,8 @@ public func withUnsafeMutablePointerToEnumCase<T>(of value: Swift.UnsafeMutableP
     get
     set
   }
-  public var value: Value? {
-    get
+  @inline(__always) @inlinable public var value: Value? {
+    get { wrappedValue }
   }
   public func changedValue(options: AttributeGraph.AGValueOptions = []) -> (value: Value, changed: Swift.Bool)?
 }
@@ -280,6 +285,8 @@ extension AttributeGraph.WeakAttribute : Swift.CustomStringConvertible {
     get
   }
 }
+@_silgen_name("AGGraphGetWeakValue")
+@inline(__always) @inlinable internal func AGGraphGetWeakValue<Value>(_ attribute: AttributeGraph.AnyWeakAttribute, options: AttributeGraph.AGValueOptions = [], type: Value.Type = Value.self) -> AttributeGraph.AGWeakValue
 extension AttributeGraph.AnyWeakAttribute {
   public init(_ attribute: AttributeGraph.AnyAttribute?)
   public init<Value>(_ weakAttribute: AttributeGraph.WeakAttribute<Value>)
@@ -416,18 +423,24 @@ extension AttributeGraph.Rule where Self : Swift.Hashable {
 }
 @frozen @propertyWrapper @dynamicMemberLookup public struct Attribute<Value> {
   public var identifier: AttributeGraph.AnyAttribute
-  public init(identifier: AttributeGraph.AnyAttribute)
+  @inline(__always) @inlinable public init(identifier: AttributeGraph.AnyAttribute) {
+        self.identifier = identifier
+    }
   public init(_ attribute: AttributeGraph.Attribute<Value>)
   public init(value: Value)
   public init(type _: Value.Type)
   public init<Body>(body: Swift.UnsafePointer<Body>, value: Swift.UnsafePointer<Value>?, flags: AttributeGraph._AttributeType.Flags = [], update: () -> (Swift.UnsafeMutableRawPointer, AttributeGraph.AnyAttribute) -> Swift.Void) where Body : AttributeGraph._AttributeBody
-  public var wrappedValue: Value {
-    unsafeAddress
-    nonmutating set
+  @inline(__always) @inlinable public var wrappedValue: Value {
+    unsafeAddress {
+            AGGraphGetValue(identifier, type: Value.self)
+                .value
+                .assumingMemoryBound(to: Value.self)
+        }
+    nonmutating set { _ = setValue(newValue) }
   }
-  public var projectedValue: AttributeGraph.Attribute<Value> {
-    get
-    set
+  @inline(__always) @inlinable public var projectedValue: AttributeGraph.Attribute<Value> {
+    get { self }
+    set { self = newValue }
   }
   public subscript<Member>(dynamicMember keyPath: Swift.KeyPath<Value, Member>) -> AttributeGraph.Attribute<Member> {
     get
@@ -450,16 +463,24 @@ extension AttributeGraph.Rule where Self : Swift.Hashable {
   public var subgraph: AttributeGraph.Subgraph {
     get
   }
-  public var value: Value {
-    unsafeAddress
-    nonmutating set
+  @inline(__always) @inlinable public var value: Value {
+    unsafeAddress {
+            AGGraphGetValue(identifier, type: Value.self)
+                .value
+                .assumingMemoryBound(to: Value.self)
+        }
+    nonmutating set { _ = setValue(newValue) }
   }
   public var valueState: AttributeGraph.ValueState {
     get
   }
   public func valueAndFlags(options: AttributeGraph.AGValueOptions = []) -> (value: Value, flags: AttributeGraph.AGChangedValueFlags)
   public func changedValue(options: AttributeGraph.AGValueOptions = []) -> (value: Value, changed: Swift.Bool)
-  public func setValue(_ value: Value) -> Swift.Bool
+  @inline(__always) @inlinable public func setValue(_ value: Value) -> Swift.Bool {
+        withUnsafePointer(to: value) { valuePointer in
+            AGGraphSetValue(identifier, valuePointer: valuePointer)
+        }
+    }
   public var hasValue: Swift.Bool {
     get
   }
@@ -545,7 +566,9 @@ extension Swift.UnsafeMutablePointer {
 }
 extension AttributeGraph.AnyAttribute {
   public init<Value>(_ attribute: AttributeGraph.Attribute<Value>)
-  public func unsafeCast<Value>(to _: Value.Type) -> AttributeGraph.Attribute<Value>
+  @inline(__always) @inlinable public func unsafeCast<Value>(to _: Value.Type) -> AttributeGraph.Attribute<Value> {
+        Attribute<Value>(identifier: self)
+    }
   public static var current: AttributeGraph.AnyAttribute? {
     get
   }
@@ -587,19 +610,21 @@ public typealias AttributeUpdateBlock = () -> (Swift.UnsafeMutableRawPointer, At
     get
     nonmutating set
   }
-  public var value: Value {
-    get
-    nonmutating set
-    nonmutating _modify
+  @inline(__always) @inlinable public var value: Value {
+    get { Attribute(identifier: identifier).value }
+    nonmutating set { Attribute(identifier: identifier).value = newValue }
+    nonmutating _modify { yield &Attribute<Value>(identifier: identifier).value }
   }
   public func changedValue(options: AttributeGraph.AGValueOptions = []) -> (value: Value, changed: Swift.Bool)
-  public var wrappedValue: Value {
-    get
-    nonmutating set
-    nonmutating _modify
+  @inline(__always) @inlinable public var wrappedValue: Value {
+    get { value }
+    nonmutating set { value = newValue }
+    nonmutating _modify { yield &value }
   }
-  public var projectedValue: AttributeGraph.Attribute<Value> {
-    get
+  @inline(__always) @inlinable public var projectedValue: AttributeGraph.Attribute<Value> {
+    get {
+        Attribute(identifier: identifier)
+    }
   }
   public subscript<Member>(dynamicMember keyPath: Swift.KeyPath<Value, Member>) -> AttributeGraph.Attribute<Member> {
     get
@@ -621,9 +646,9 @@ extension AttributeGraph.IndirectAttribute : Swift.Hashable {
   public static var current: AttributeGraph.AnyOptionalAttribute {
     get
   }
-  public var attribute: AttributeGraph.AnyAttribute? {
-    get
-    set
+  @inline(__always) @inlinable public var attribute: AttributeGraph.AnyAttribute? {
+    get { identifier == .nil ? nil : identifier }
+    set { identifier = newValue ?? .nil }
   }
   public func map<Value>(_ body: (AttributeGraph.AnyAttribute) -> Value) -> Value?
   public func unsafeCast<Value>(to _: Value.Type) -> AttributeGraph.OptionalAttribute<Value>
@@ -647,22 +672,22 @@ extension AttributeGraph.AnyOptionalAttribute : Swift.CustomStringConvertible {
   public init(_ attribute: AttributeGraph.Attribute<Value>)
   public init(_ attribute: AttributeGraph.Attribute<Value>?)
   public init(_ weakAttribute: AttributeGraph.WeakAttribute<Value>)
-  public var attribute: AttributeGraph.Attribute<Value>? {
-    get
-    set
+  @inline(__always) @inlinable public var attribute: AttributeGraph.Attribute<Value>? {
+    get { base.attribute?.unsafeCast(to: Value.self) }
+    set { base.attribute = newValue?.identifier }
   }
-  public var value: Value? {
-    get
+  @inline(__always) @inlinable public var value: Value? {
+    get { attribute?.value }
   }
   public func changedValue(options: AttributeGraph.AGValueOptions = []) -> (value: Value, changed: Swift.Bool)?
   public func map<V>(_ body: (AttributeGraph.Attribute<Value>) -> V) -> V?
-  public var wrappedValue: Value? {
-    get
+  @inline(__always) @inlinable public var wrappedValue: Value? {
+    get { value }
   }
-  public var projectedValue: AttributeGraph.Attribute<Value>? {
-    get
-    set
-    _modify
+  @inline(__always) @inlinable public var projectedValue: AttributeGraph.Attribute<Value>? {
+    get { attribute }
+    set { attribute = newValue }
+    _modify { yield &attribute }
   }
   public subscript<Member>(dynamicMember keyPath: Swift.KeyPath<Value, Member>) -> AttributeGraph.Attribute<Member>? {
     get
