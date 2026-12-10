@@ -33,6 +33,8 @@ public struct AnyOptionalAttribute {
         AnyOptionalAttribute(__AGGraphGetCurrentAttribute())
     }
     
+    @inline(__always)
+    @inlinable
     public var attribute: AnyAttribute? {
         get { identifier == .nil ? nil : identifier }
         set { identifier = newValue ?? .nil }
