@@ -44,11 +44,6 @@ extension AttributeGraph.Graph {
   @inline(__always) @inlinable public static func setOutputValue<Value>(_ value: Swift.UnsafePointer<Value>)
 }
 extension AttributeGraph.Graph {
-  @_transparent public static func anyInputsChanged(excluding excludedInputs: [AttributeGraph.AnyAttribute]) -> Swift.Bool {
-        return __AGGraphAnyInputsChanged(excludedInputs, excludedInputs.count)
-    }
-}
-extension AttributeGraph.Graph {
   public func archiveJSON(name: Swift.String?)
 }
 extension AttributeGraph.Subgraph {
