@@ -44,10 +44,8 @@ RB_ASSUME_NONNULL_BEGIN
 
 /* instance methods */
 - (instancetype)initWithDevice:(id<MTLDevice>)device;
-- (nullable CGImageRef)renderImageInRect:(CGRect)rect options:(nullable id)options renderer:(nullable id /* block */)renderer;
 - (void)collectResources;
 - (nullable id)pipelineDescriptions:(nullable id)descriptions extraColorFormats:(nullable id)formats;
-- (void)renderImageInRect:(CGRect)rect options:(nullable id)options renderer:(nullable id /* block */)renderer completionQueue:(nullable id)queue handler:(nullable id /* block */)handler;
 
 @end
 
