@@ -17,8 +17,15 @@ RB_ASSUME_NONNULL_BEGIN
 RB_IMPLICIT_BRIDGING_ENABLED
 RB_EXTERN_C_BEGIN
 
+typedef RB_ENUM(int32_t, RBImageType) {
+    RBImageTypeCGImage = 0,
+    RBImageTypeIOSurface = 1,
+    RBImageTypeRBSurface = 2,
+    RBImageTypeMTLTexture = 4,
+};
+
 typedef struct {
-    int32_t type;
+    RBImageType type;
     void *_Nullable data;
 } RBImage;
 
