@@ -15,6 +15,7 @@
 #include <CoreGraphics/CoreGraphics.h>
 
 RB_ASSUME_NONNULL_BEGIN
+RB_IMPLICIT_BRIDGING_ENABLED
 
 @protocol RBEncoderDelegate <NSObject>
 
@@ -22,18 +23,19 @@ RB_ASSUME_NONNULL_BEGIN
 
 @optional
 
-@property (readonly, nonatomic) RBEncoderSet *encoderSet;
+@property (readonly, nonatomic, nullable) RBEncoderSet *encoderSet;
 
 - (nullable NSData *)encodedShaderLibraryData:(RBShaderLibrary *)library error:(NSError *_Nullable *_Nullable)error;
 - (nullable NSData *)encodedMetadata;
-- (nullable NSData *)encodedCGFontData:(CGFontRef)data error:(NSError *_Nullable *_Nullable)error;
-- (nullable NSData *)encodedFontData:(nullable NSData *)data cgFont:(CGFontRef)font error:(NSError *_Nullable *_Nullable)error;
-- (nullable NSData *)encodedFontSubsetData:(nullable NSData *)data cgFont:(CGFontRef)font error:(NSError *_Nullable *_Nullable)error;
-- (nullable NSData *)encodedImageData:(RBImage)image error:(NSError *_Nullable *_Nullable)error;
-- (BOOL)shouldEncodeFontSubset:(CGFontRef)subset;
+- (nullable NSData *)encodedCGFontData:(CGFontRef)cgFont error:(NSError *_Nullable *_Nullable)error RB_SWIFT_NAME(encodedData(cgFont:));
+- (nullable NSData *)encodedFontData:(NSData *)data cgFont:(CGFontRef)cgFont error:(NSError *_Nullable *_Nullable)error RB_SWIFT_NAME(encodedFontData(data:cgFont:));
+- (nullable NSData *)encodedFontSubsetData:(NSData *)data cgFont:(CGFontRef)cgFont error:(NSError *_Nullable *_Nullable)error;
+- (nullable NSData *)encodedImageData:(RBImage)image error:(NSError *_Nullable *_Nullable)error RB_SWIFT_NAME(encodedData(image:));
+- (BOOL)shouldEncodeFontSubset:(CGFontRef)cgFont RB_SWIFT_NAME(shouldEncodeFontSubset(cgFont:));
 
 @end
 
+RB_IMPLICIT_BRIDGING_DISABLED
 RB_ASSUME_NONNULL_END
 
 #endif /* RB_OBJC_FOUNDATION */
