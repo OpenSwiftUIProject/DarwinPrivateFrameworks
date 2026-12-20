@@ -12,9 +12,9 @@
 #import <CoreFoundation/CoreFoundation.h>
 
 typedef CUI_CLOSED_ENUM(NSUInteger, CUIDesignStyling) {
-    CUIDesignStyling_0 = 0,
-    CUIDesignStyling_1 = 1,
-    CUIDesignStyling_2 = 2,
+    CUIDesignStylingDefault = 0,
+    CUIDesignStylingVibrant = 1,
+    CUIDesignStylingFauxVibrant = 2,
 };
 
 #endif /* CUIDesignStyling_h */
