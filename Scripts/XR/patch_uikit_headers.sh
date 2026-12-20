@@ -1,8 +1,9 @@
 #!/bin/bash
 #
 # Remove selected visionOS availability restrictions in a UIKit headers directory:
-# every restriction in UIScreen.h, UIWindow.screen, UIDevice.orientation, and
-# UIViewController.setNeedsStatusBarAppearanceUpdate.
+# every restriction in UIScreen.h, UIWindow.screen, UIDevice.orientation,
+# UIViewController.setNeedsStatusBarAppearanceUpdate, and
+# UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:).
 # The directory must be a writable copy; the script never touches an SDK inside
 # Xcode on its own.
 
@@ -10,8 +11,8 @@ set -euo pipefail
 
 usage() {
     echo "Usage: $0 <uikit-headers-dir>"
-    echo "Remove the visionOS restrictions from UIScreen.h, UIWindow.screen, UIDevice.orientation, and UIViewController.setNeedsStatusBarAppearanceUpdate in place."
-    echo "The directory must contain UIScreen.h, UIWindow.h, UIDevice.h, and UIViewController.h."
+    echo "Remove the visionOS restrictions from UIScreen.h, UIWindow.screen, UIDevice.orientation, UIViewController.setNeedsStatusBarAppearanceUpdate, and UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:) in place."
+    echo "The directory must contain UIScreen.h, UIWindow.h, UIDevice.h, UIViewController.h, and UIToolTipInteraction.h."
 }
 
 if [[ $# -ne 1 ]]; then
@@ -24,8 +25,9 @@ UISCREEN_H="$HEADERS_DIR/UIScreen.h"
 UIWINDOW_H="$HEADERS_DIR/UIWindow.h"
 UIDEVICE_H="$HEADERS_DIR/UIDevice.h"
 UIVIEWCONTROLLER_H="$HEADERS_DIR/UIViewController.h"
+UITOOLTIPINTERACTION_H="$HEADERS_DIR/UIToolTipInteraction.h"
 
-for header in "$UISCREEN_H" "$UIWINDOW_H" "$UIDEVICE_H" "$UIVIEWCONTROLLER_H"; do
+for header in "$UISCREEN_H" "$UIWINDOW_H" "$UIDEVICE_H" "$UIVIEWCONTROLLER_H" "$UITOOLTIPINTERACTION_H"; do
     if [[ ! -f "$header" ]]; then
         echo "Error: Missing header: $header" >&2
         exit 1
@@ -101,3 +103,4 @@ enable_declaration() {
 enable_declaration "$UIWINDOW_H" 'UIScreen \*screen\b' "UIWindow.screen"
 enable_declaration "$UIDEVICE_H" 'UIDeviceOrientation orientation\b' "UIDevice.orientation"
 enable_declaration "$UIVIEWCONTROLLER_H" '^[[:space:]]*-[[:space:]]*\(void\)[[:space:]]*setNeedsStatusBarAppearanceUpdate\b' "UIViewController.setNeedsStatusBarAppearanceUpdate"
+enable_declaration "$UITOOLTIPINTERACTION_H" '^[[:space:]]*-[[:space:]]*\(nullable[[:space:]]+UIToolTipConfiguration[[:space:]]*\*\)[[:space:]]*toolTipInteraction:[^;]*configurationAtPoint:' "UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:)"
