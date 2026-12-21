@@ -37,11 +37,14 @@ jobs:
         include:
           - platform: iOS
             destination: "generic/platform=iOS"
+            runs-on: '["xcode-26.6"]'
           - platform: iOS Simulator
             destination: "generic/platform=iOS Simulator"
+            runs-on: '["xcode-26.6"]'
           - platform: macOS
             destination: "platform=macOS"
-    runs-on: macos-26
+            runs-on: '["xcode-26.6"]'
+    runs-on: ${{ fromJSON(matrix.runs-on) }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/build-example

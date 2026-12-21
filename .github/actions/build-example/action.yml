@@ -39,16 +39,43 @@ runs:
         else
           brew install xcbeautify
         fi
+    - name: Prepare isolated DerivedData
+      id: derived-data
+      shell: bash
+      run: |
+        # Use a stable per-runner path so compiler search paths inside DerivedData
+        # stay identical across runs and maximize compilation cache hits.
+        derived_data_path="${RUNNER_TEMP:-/tmp}/dpf-example-derived-data"
+        rm -rf "$derived_data_path"
+        mkdir -p "$derived_data_path"
+        echo "path=$derived_data_path" >> "$GITHUB_OUTPUT"
     - name: Build
       shell: bash
+      env:
+        DERIVED_DATA_PATH: ${{ steps.derived-data.outputs.path }}
+        SCHEME: ${{ inputs.scheme }}
+        DESTINATION: ${{ inputs.destination }}
       run: |
         cd Example
         set -o pipefail
+        # Keep local compilation artifacts outside temporary CI build directories.
         NSUnbufferedIO=YES xcodebuild build \
           -workspace Example.xcworkspace \
-          -scheme "${{ inputs.scheme }}" \
-          -destination "${{ inputs.destination }}" \
+          -scheme "$SCHEME" \
+          -destination "$DESTINATION" \
+          -derivedDataPath "$DERIVED_DATA_PATH" \
           CODE_SIGN_IDENTITY="" \
           CODE_SIGNING_REQUIRED=NO \
           CODE_SIGNING_ALLOWED=NO \
+          COMPILATION_CACHE_ENABLE_CACHING=YES \
+          COMPILATION_CACHE_CAS_PATH="$HOME/Library/Developer/Xcode/DerivedData/CompilationCache.noindex" \
+          COMPILATION_CACHE_KEEP_CAS_DIRECTORY=YES \
+          COMPILATION_CACHE_REMOTE_SERVICE_PATH= \
+          COMPILATION_CACHE_ENABLE_PLUGIN=NO \
           2>&1 | xcbeautify --renderer github-actions --preserve-unbeautified
+    - name: Clean up isolated DerivedData
+      if: always() && steps.derived-data.outputs.path != ''
+      shell: bash
+      env:
+        DERIVED_DATA_PATH: ${{ steps.derived-data.outputs.path }}
+      run: rm -rf "$DERIVED_DATA_PATH"
