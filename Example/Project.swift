@@ -172,5 +172,20 @@ let project = Project(
             ],
             settings: .settings(base: baseSettings)
         ),
+        // MARK: CombineSPIExample
+        .target(
+            name: "CombineSPIExample",
+            destinations: [.iPhone, .iPad, .mac, .appleVision],
+            product: .app,
+            bundleId: "\(bundleIdPrefix).CombineSPIExample",
+            deploymentTargets: deploymentTargets2024,
+            infoPlist: .extendingDefault(with: defaultInfoPlist),
+            sources: ["CombineSPIExample/**"],
+            resources: sharedResources,
+            dependencies: [
+                .external(name: "Combine_SPI"),
+            ],
+            settings: .settings(base: baseSettings)
+        ),
     ]
 )

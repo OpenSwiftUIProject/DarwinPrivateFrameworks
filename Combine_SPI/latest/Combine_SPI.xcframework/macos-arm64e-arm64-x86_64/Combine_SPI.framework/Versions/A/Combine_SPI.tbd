@@ -1,0 +1,18 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, arm64e-macos, arm64e-maccatalyst ]
+install-name:    '/System/Library/Frameworks/Combine.framework/Versions/A/Combine'
+swift-abi-version: 7
+exports:
+  - targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, arm64e-macos, arm64e-maccatalyst ]
+    symbols:         [
+                       '_$s7Combine25_ObservableObjectPropertyMp',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvMTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvMTq',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvgTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvgTq',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvsTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvsTq',
+                       '_$s7Combine25_ObservableObjectPropertyTL'
+                     ]
+...

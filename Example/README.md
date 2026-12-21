@@ -40,6 +40,7 @@ This generates `Example.xcworkspace` — open it in Xcode to build and run the e
 | SFSymbolsExample | SFSymbols | iOS, macOS, visionOS |
 | GFExample | Gestures | iOS, macOS |
 | FeatureFlagsExample | FeatureFlags | iOS, macOS, visionOS |
+| CombineSPIExample | Combine_SPI | iOS, macOS, visionOS |
 
 `CoreMaterialExample` displays the dictionary returned by
 `MTVisualStylingCreateDictionaryRepresentation`. Select a recipe, category,
@@ -48,6 +49,10 @@ the example also exposes the filter representation V2 option.
 
 `FeatureFlagsExample` queries the system `SwiftUI.gestureContainer` flag and
 displays its enabled state. Use Refresh to query the flag again.
+
+`CombineSPIExample` defines a custom `_ObservableObjectProperty` wrapper
+discovered by Combine's synthesized `ObservableObject.objectWillChange`
+publisher and displays live state updates.
 
 ## Regenerating
 

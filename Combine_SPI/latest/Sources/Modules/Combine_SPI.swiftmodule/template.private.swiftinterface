@@ -1,0 +1,4 @@
+@available(macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4, *)
+@_spi(ObservableObject) public protocol _ObservableObjectProperty {
+  var objectWillChange: Combine.ObservableObjectPublisher? { get set }
+}

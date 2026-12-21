@@ -33,6 +33,7 @@ Env keys are searched with domain prefixes `DARWINPRIVATEFRAMEWORKS_` and `OPENS
 | `BLS/` | BacklightServices | 2024 only |
 | `SFSymbols/` | SFSymbols | 2024 only |
 | `Symbols/` | Symbols | 2024 public interface and Private SPI |
+| `Combine_SPI/` | Combine_SPI | Combine SPI overlay (`_ObservableObjectProperty`) |
 | `CoreSVG/` | CoreSVG | 2024 only |
 | `Scripts/` | Build/install scripts | SDK installation, framework generation |
 | `Plugins/` | UpdateXCFrameworks | SPM command plugin |
