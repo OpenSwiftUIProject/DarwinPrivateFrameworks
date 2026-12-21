@@ -39,7 +39,7 @@ struct ContentView: View {
             palette: 0,
             colorScheme: colorScheme == .dark ? .dark : .light,
             contrast: colorSchemeContrast == .increased ? .increased : .standard,
-            styling: ._0,
+            styling: .default,
             displayGamut: .P3
         )
         let color = try CUIDesignLibrary.color(with: traits)
