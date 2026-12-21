@@ -1,0 +1,9 @@
+// swift-interface-format-version: 1.0
+// swift-module-flags: -target arm64-apple-ios14.5-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -module-name Combine_SPI -module-abi-name Combine
+import Swift
+@_exported import Combine
+
+@available(macOS 11.3, iOS 14.5, tvOS 14.5, watchOS 7.4, *)
+@_spi(ObservableObject) public protocol _ObservableObjectProperty {
+  var objectWillChange: Combine.ObservableObjectPublisher? { get set }
+}

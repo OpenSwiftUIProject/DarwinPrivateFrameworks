@@ -10,8 +10,9 @@
 |[![GFExample](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/gf_example.yml/badge.svg)](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/gf_example.yml)|
 |[![SFSymbolsExample](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/sfsymbols_example.yml/badge.svg)](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/sfsymbols_example.yml)|
 |[![FeatureFlagsExample](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/featureflags_example.yml/badge.svg)](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/featureflags_example.yml)|
+|[![CombineSPIExample](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/combine_spi_example.yml/badge.svg)](https://github.com/OpenSwiftUIProject/DarwinPrivateFrameworks/actions/workflows/combine_spi_example.yml)|
 
-This project contains private frameworks and framework interfaces for Darwin platforms, including `AttributeGraph`, `RenderBox`, `CoreUI`, `CoreMaterial`, `BacklightServices`, `CoreSVG`, `Gestures`, `SFSymbols`, `Symbols`, and `FeatureFlags`.
+This project contains private frameworks and framework interfaces for Darwin platforms, including `AttributeGraph`, `RenderBox`, `CoreUI`, `CoreMaterial`, `BacklightServices`, `CoreSVG`, `Gestures`, `SFSymbols`, `Symbols`, `FeatureFlags`, and `Combine_SPI`.
 
 The frameworks are provided as xcframeworks available for macOS, iOS Simulator, iOS[^1], visionOS Simulator, and visionOS platforms.
 
@@ -31,6 +32,7 @@ The frameworks are provided as xcframeworks available for macOS, iOS Simulator, 
 
 - `AG/`: Contains the `AttributeGraph` framework.
 - `BLS/`: Contains the `BacklightServices` framework.
+- `Combine_SPI/`: Contains the `Combine` SPI overlay (`_ObservableObjectProperty`).
 - `CoreSVG/`: Contains the `CoreSVG` framework.
 - `CoreUI/`: Contains the `CoreUI` framework.
 - `CoreMaterial/`: Contains the CoreMaterial recipe and visual-style interfaces.

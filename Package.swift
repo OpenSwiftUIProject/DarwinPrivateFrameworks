@@ -161,6 +161,7 @@ var products: [PackageDescription.Product] = [
     .library(name: "Symbols", targets: ["Symbols", "RenderBox"]),
     .library(name: "CoreSVG", targets: ["CoreSVG"]),
     .library(name: "FeatureFlags", targets: ["FeatureFlags"]),
+    .library(name: "Combine_SPI", targets: ["Combine_SPI"]),
 ]
 
 if releaseVersion >= 2025 {
@@ -192,6 +193,7 @@ let package = Package(
         .binaryTarget(name: "Symbols", path: "Symbols/2024/Symbols.xcframework"),
         .binaryTarget(name: "CoreSVG", path: "CoreSVG/2024/CoreSVG.xcframework"),
         .binaryTarget(name: "FeatureFlags", path: "FeatureFlags/2024/FeatureFlags.xcframework"),
+        .binaryTarget(name: "Combine_SPI", path: "Combine_SPI/latest/Combine_SPI.xcframework"),
         .binaryTarget(name: "Gestures", path: "GF/2025/Gestures.xcframework"),
         .target(
             name: "_GesturesDeviceSwiftShims",

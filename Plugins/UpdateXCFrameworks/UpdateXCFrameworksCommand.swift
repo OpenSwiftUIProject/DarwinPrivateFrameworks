@@ -43,6 +43,8 @@ struct UpdateXCFrameworksCommand: CommandPlugin {
         try run(context: context, command: "CoreSVG/update.sh", environment: ["DARWINPRIVATEFRAMEWORKS_TARGET_RELEASE": "2024"])
         // FeatureFlags
         try run(context: context, command: "FeatureFlags/update.sh", environment: ["DARWINPRIVATEFRAMEWORKS_TARGET_RELEASE": "2024"])
+        // Combine_SPI
+        try run(context: context, command: "Combine_SPI/update.sh", environment: [:])
         #if compiler(>=6.2)
         // Gestures
         try run(context: context, command: "GF/reset.sh", environment: ["DARWINPRIVATEFRAMEWORKS_TARGET_RELEASE": "2025"])

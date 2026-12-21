@@ -1,0 +1,18 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+install-name:    '/System/Library/Frameworks/Combine.framework/Combine'
+swift-abi-version: 7
+exports:
+  - targets:         [ x86_64-xros-simulator, arm64-xros-simulator ]
+    symbols:         [
+                       '_$s7Combine25_ObservableObjectPropertyMp',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvMTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvMTq',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvgTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvgTq',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvsTj',
+                       '_$s7Combine25_ObservableObjectPropertyP16objectWillChangeAA0bC9PublisherCSgvsTq',
+                       '_$s7Combine25_ObservableObjectPropertyTL'
+                     ]
+...
