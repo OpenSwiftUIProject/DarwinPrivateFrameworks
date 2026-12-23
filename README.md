@@ -178,11 +178,13 @@ import AttributeGraph
 
 The public visionOS SDKs mark `UIScreen`, `UIWindow.screen`,
 `UIDevice.orientation`, `UIViewController.setNeedsStatusBarAppearanceUpdate`,
-and `UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:)`
+`UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:)`,
+`UITextField.inputAccessoryView`, and `UITextView.inputAccessoryView`
 unavailable. Projects that use these APIs on visionOS can generate a compiler
 virtual file system overlay. The overlay replaces only `UIScreen.h`,
-`UIWindow.h`, `UIDevice.h`, `UIViewController.h`, and `UIToolTipInteraction.h`
-of the visionOS and visionOS Simulator SDKs in the selected Xcode:
+`UIWindow.h`, `UIDevice.h`, `UIViewController.h`, `UIToolTipInteraction.h`,
+`UITextField.h`, and `UITextView.h` of the visionOS and visionOS Simulator SDKs
+in the selected Xcode:
 
 ```shell
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer

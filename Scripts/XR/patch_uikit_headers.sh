@@ -2,8 +2,9 @@
 #
 # Remove selected visionOS availability restrictions in a UIKit headers directory:
 # every restriction in UIScreen.h, UIWindow.screen, UIDevice.orientation,
-# UIViewController.setNeedsStatusBarAppearanceUpdate, and
-# UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:).
+# UIViewController.setNeedsStatusBarAppearanceUpdate,
+# UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:),
+# UITextField.inputAccessoryView, and UITextView.inputAccessoryView.
 # The directory must be a writable copy; the script never touches an SDK inside
 # Xcode on its own.
 
@@ -11,8 +12,8 @@ set -euo pipefail
 
 usage() {
     echo "Usage: $0 <uikit-headers-dir>"
-    echo "Remove the visionOS restrictions from UIScreen.h, UIWindow.screen, UIDevice.orientation, UIViewController.setNeedsStatusBarAppearanceUpdate, and UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:) in place."
-    echo "The directory must contain UIScreen.h, UIWindow.h, UIDevice.h, UIViewController.h, and UIToolTipInteraction.h."
+    echo "Remove the visionOS restrictions from UIScreen.h, UIWindow.screen, UIDevice.orientation, UIViewController.setNeedsStatusBarAppearanceUpdate, UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:), UITextField.inputAccessoryView, and UITextView.inputAccessoryView in place."
+    echo "The directory must contain UIScreen.h, UIWindow.h, UIDevice.h, UIViewController.h, UIToolTipInteraction.h, UITextField.h, and UITextView.h."
 }
 
 if [[ $# -ne 1 ]]; then
@@ -26,8 +27,10 @@ UIWINDOW_H="$HEADERS_DIR/UIWindow.h"
 UIDEVICE_H="$HEADERS_DIR/UIDevice.h"
 UIVIEWCONTROLLER_H="$HEADERS_DIR/UIViewController.h"
 UITOOLTIPINTERACTION_H="$HEADERS_DIR/UIToolTipInteraction.h"
+UITEXTFIELD_H="$HEADERS_DIR/UITextField.h"
+UITEXTVIEW_H="$HEADERS_DIR/UITextView.h"
 
-for header in "$UISCREEN_H" "$UIWINDOW_H" "$UIDEVICE_H" "$UIVIEWCONTROLLER_H" "$UITOOLTIPINTERACTION_H"; do
+for header in "$UISCREEN_H" "$UIWINDOW_H" "$UIDEVICE_H" "$UIVIEWCONTROLLER_H" "$UITOOLTIPINTERACTION_H" "$UITEXTFIELD_H" "$UITEXTVIEW_H"; do
     if [[ ! -f "$header" ]]; then
         echo "Error: Missing header: $header" >&2
         exit 1
@@ -104,3 +107,5 @@ enable_declaration "$UIWINDOW_H" 'UIScreen \*screen\b' "UIWindow.screen"
 enable_declaration "$UIDEVICE_H" 'UIDeviceOrientation orientation\b' "UIDevice.orientation"
 enable_declaration "$UIVIEWCONTROLLER_H" '^[[:space:]]*-[[:space:]]*\(void\)[[:space:]]*setNeedsStatusBarAppearanceUpdate\b' "UIViewController.setNeedsStatusBarAppearanceUpdate"
 enable_declaration "$UITOOLTIPINTERACTION_H" '^[[:space:]]*-[[:space:]]*\(nullable[[:space:]]+UIToolTipConfiguration[[:space:]]*\*\)[[:space:]]*toolTipInteraction:[^;]*configurationAtPoint:' "UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:)"
+enable_declaration "$UITEXTFIELD_H" 'UIView \*inputAccessoryView\b' "UITextField.inputAccessoryView"
+enable_declaration "$UITEXTVIEW_H" 'UIView \*inputAccessoryView\b' "UITextView.inputAccessoryView"
