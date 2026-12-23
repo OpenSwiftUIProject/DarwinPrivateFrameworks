@@ -1,11 +1,13 @@
 #!/bin/bash
 #
 # Generate a clang and swift virtual file system overlay that replaces the
-# UIScreen.h, UIWindow.h, UIDevice.h, UIViewController.h, and
-# UIToolTipInteraction.h headers of the selected visionOS and visionOS
-# Simulator SDKs with copies that allow UIScreen, UIWindow.screen,
-# UIDevice.orientation, UIViewController.setNeedsStatusBarAppearanceUpdate, and
-# UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:) on
+# UIScreen.h, UIWindow.h, UIDevice.h, UIViewController.h,
+# UIToolTipInteraction.h, UITextField.h, and UITextView.h headers of the
+# selected visionOS and visionOS Simulator SDKs with copies that allow
+# UIScreen, UIWindow.screen, UIDevice.orientation,
+# UIViewController.setNeedsStatusBarAppearanceUpdate,
+# UIToolTipInteractionDelegate.toolTipInteraction(_:configurationAt:),
+# UITextField.inputAccessoryView, and UITextView.inputAccessoryView on
 # visionOS. The SDKs inside Xcode stay untouched.
 #
 # Consume the overlay from a project with:
@@ -28,7 +30,7 @@ GENERATOR_ID="DarwinPrivateFrameworks/Scripts/XR/install_xr_uikit_overlay.sh"
 SDK_NAME="XRSimulator.additions.sdk"
 # Each entry is <platform name>:<xcrun SDK name>.
 OVERLAY_SDKS=(XRSimulator:xrsimulator XROS:xros)
-PATCHED_HEADERS=(UIScreen.h UIWindow.h UIDevice.h UIViewController.h UIToolTipInteraction.h)
+PATCHED_HEADERS=(UIScreen.h UIWindow.h UIDevice.h UIViewController.h UIToolTipInteraction.h UITextField.h UITextView.h)
 WITH_SDK=0
 FORCE=0
 
